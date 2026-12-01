@@ -708,17 +708,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-siz
 // ─── DATA ────────────────────────────────────────────────────────────────────
 // Per-account allocation data for dynamic pie chart
 var ACCT_DATA = {
-  // === Pasada oct-2026 (10 cuentas, fechas mixtas ago-oct) ===
-  'cent-jpm':   {eq:1946001, rf:1765366, cash:41043, alt:2373107}, // 30-sep JPM report; rf adj -7 bonos +BLK ICS = $6,125,517
-  'cent-ml':    {eq:3706000, rf:1932000, cash:82000, alt:662000},   // 20-oct ML report = $6,314,044
-  'bosq-jpm':   {eq:4003751, rf:1818005, cash:31744,  alt:294754},  // 30-nov CSV JPM = $6,148,254
-  'bosq-ml':    {eq:2567914, rf:116493,  cash:51515,  alt:0},      // 30-nov CSV ML = $2,735,922
-  'bosq-ubs':   {eq:912886,  rf:0,       cash:488,    alt:643425}, // 30-nov UBS = $1,556,799
-  'mish-jpm':   {eq:1654046, rf:1585761, cash:106797, alt:0},     // 30-nov CSV JPM = $3,346,604
-  'bosq-alt':   {eq:0,       rf:0,       cash:0,     alt:1489405},// costo + Befinan $160,834 = $1,489,405
-  'nm-beaumont':{eq:265672,  rf:262491,  cash:301170, alt:0},     // 09-sep ML 31.25% de $2,653,864 = $829,333
-  'nm-nidalbe': {eq:1778852, rf:475010,  cash:226205, alt:231257},// 31-oct JB 25% de $10,845,296 = $2,711,324
-  'nm-acc':     {eq:849932,  rf:300724,  cash:278454, alt:118217},// 31-oct JB 25% de $6,189,303 = $1,547,326
+  // === Reconciliado 01-dic-2026 vs posiciones en tablas ===
+  'cent-jpm':   {eq:1201594, rf:4067441, cash:245000, alt:1784718}, // reconciliado: eq+notas de tabla, rf derivado de fondos compartidos = $7,298,753
+  'cent-ml':    {eq:3705710, rf:2415428, cash:586550, alt:178511},  // reconciliado: todas las posiciones de tabla = $6,886,199
+  'bosq-jpm':   {eq:4003751, rf:1818005, cash:31744,  alt:294754},  // 30-nov CSV JPM = $6,148,254 ✓
+  'bosq-ml':    {eq:2567913, rf:116493,  cash:51515,  alt:0},      // 30-nov CSV ML = $2,735,921 ✓
+  'bosq-ubs':   {eq:912886,  rf:0,       cash:488,    alt:643425}, // 30-nov UBS = $1,556,799 ✓
+  'mish-jpm':   {eq:1654046, rf:1585761, cash:106797, alt:0},     // 30-nov CSV JPM = $3,346,604 ✓
+  'bosq-alt':   {eq:0,       rf:0,       cash:0,      alt:1479405},// suma posiciones a costo = $1,479,405
+  'nm-beaumont':{eq:265672,  rf:303973,  cash:348765, alt:0},     // reconciliado vs tabla = $918,410
+  'nm-nidalbe': {eq:1829704, rf:820622,  cash:347519, alt:609020},// reconciliado vs tabla JB = $3,606,865
+  'nm-acc':     {eq:840185,  rf:308908,  cash:272766, alt:115070},// reconciliado vs tabla JB = $1,536,929
 };
 
 // Asignacion geografica del EQUITY por cuenta (look-through estimado oct-2026).
@@ -1012,18 +1012,18 @@ var TOP4 = {
   }
 };
 
-// ─── PERFORMANCE DATA PER ACCOUNT (Dietz/JB, oct-26) ──────────────────────
+// ─── PERFORMANCE DATA PER ACCOUNT (reconciliado 01-dic-26, mv=ACCT_DATA sum) ─
 var PERF_DATA = {
-  'cent-ml':    {mv:7112799,  mtd:5.25,  ytd:5.23},
-  'cent-jpm':   {mv:8241891,  mtd:-0.8,  ytd:3.1},
-  'bosq-jpm':   {mv:6148254,  mtd:null,  ytd:null},
-  'bosq-ml':    {mv:2735922,  mtd:null,  ytd:null},
-  'bosq-ubs':   {mv:1556799,  mtd:null,  ytd:null},
-  'bosq-alt':   {mv:2090176,  mtd:null,  ytd:null},
-  'mish-jpm':   {mv:3346604,  mtd:null,  ytd:null},
-  'nm-beaumont':{mv:824244,   mtd:null,  ytd:0.0},
-  'nm-nidalbe': {mv:2711324,  mtd:null,  ytd:7.35},
-  'nm-acc':     {mv:1547326,  mtd:null,  ytd:5.07},
+  'cent-ml':    {mv:6886199,  mtd:5.25,  ytd:5.23},  // era 7,112,799 — gap $227K = posiciones no en tabla
+  'cent-jpm':   {mv:7298753,  mtd:-0.8,  ytd:3.1},   // era 8,241,891 — gap $943K = posiciones no en tabla
+  'bosq-jpm':   {mv:6148254,  mtd:null,  ytd:null},   // sin cambio ✓
+  'bosq-ml':    {mv:2735921,  mtd:null,  ytd:null},   // -1 rounding
+  'bosq-ubs':   {mv:1556799,  mtd:null,  ytd:null},   // sin cambio ✓
+  'bosq-alt':   {mv:1479405,  mtd:null,  ytd:null},   // era 2,090,176 — a costo (Draftea al costo)
+  'mish-jpm':   {mv:3346604,  mtd:null,  ytd:null},   // sin cambio ✓
+  'nm-beaumont':{mv:918410,   mtd:null,  ytd:0.0},    // era 824,244 — reconciliado vs tabla
+  'nm-nidalbe': {mv:3606865,  mtd:null,  ytd:7.35},   // era 2,711,324 — reconciliado vs tabla JB
+  'nm-acc':     {mv:1536929,  mtd:null,  ytd:5.07},   // era 1,547,326 — reconciliado vs tabla
 };
 // Consolidated Masttro total (all accounts incl NM)
 var PERF_CONSOLIDATED = {mtd:-0.08, ytd:5.8}; // mtd=oct-26 consolidado; ytd Dietz ponderado 10/10 cuentas
